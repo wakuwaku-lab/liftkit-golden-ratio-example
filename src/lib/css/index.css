@@ -1,0 +1,94 @@
+/* LiftKit Core CSS - Minimal implementation for demo */
+/* This provides the base CSS variables and utility classes */
+
+:root {
+  --phi: 1.618033988749895;
+  --phi-inverse: 0.618033988749895;
+  
+  /* Size tokens (based on golden ratio) */
+  --lk-size-4xs: 2px;
+  --lk-size-3xs: 4px;
+  --lk-size-2xs: 6px;
+  --lk-size-xs: 10px;
+  --lk-size-sm: 16px;
+  --lk-size-md: 26px;
+  --lk-size-lg: 42px;
+  --lk-size-xl: 68px;
+  --lk-size-2xl: 110px;
+  --lk-size-3xl: 178px;
+  
+  /* Spacing tokens */
+  --lk-space-1: 4px;
+  --lk-space-2: 6px;
+  --lk-space-3: 10px;
+  --lk-space-4: 16px;
+  --lk-space-5: 26px;
+  --lk-space-6: 42px;
+  --lk-space-7: 68px;
+  --lk-space-8: 110px;
+  
+  /* Border radius */
+  --lk-radius-sm: 6px;
+  --lk-radius-md: 10px;
+  --lk-radius-lg: 16px;
+  --lk-radius-xl: 26px;
+  --lk-radius-full: 9999px;
+  
+  /* Font sizes */
+  --lk-font-size-xs: 6px;
+  --lk-font-size-sm: 10px;
+  --lk-font-size-md: 16px;
+  --lk-font-size-lg: 26px;
+  --lk-font-size-xl: 42px;
+  --lk-font-size-2xl: 68px;
+}
+
+/* Utility classes */
+.lk-display { display: block; }
+.lk-inline { display: inline; }
+.lk-inline-block { display: inline-block; }
+.lk-flex { display: flex; }
+.lk-grid { display: grid; }
+
+.lk-w-full { width: 100%; }
+.lk-h-full { height: 100%; }
+
+.lk-p-1 { padding: var(--lk-space-1); }
+.lk-p-2 { padding: var(--lk-space-2); }
+.lk-p-3 { padding: var(--lk-space-3); }
+.lk-p-4 { padding: var(--lk-space-4); }
+.lk-p-5 { padding: var(--lk-space-5); }
+.lk-p-6 { padding: var(--lk-space-6); }
+
+.lk-m-1 { margin: var(--lk-space-1); }
+.lk-m-2 { margin: var(--lk-space-2); }
+.lk-m-3 { margin: var(--lk-space-3); }
+.lk-m-4 { margin: var(--lk-space-4); }
+.lk-m-5 { margin: var(--lk-space-5); }
+
+.lk-gap-1 { gap: var(--lk-space-1); }
+.lk-gap-2 { gap: var(--lk-space-2); }
+.lk-gap-3 { gap: var(--lk-space-3); }
+.lk-gap-4 { gap: var(--lk-space-4); }
+.lk-gap-5 { gap: var(--lk-space-5); }
+
+.lk-rounded-sm { border-radius: var(--lk-radius-sm); }
+.lk-rounded-md { border-radius: var(--lk-radius-md); }
+.lk-rounded-lg { border-radius: var(--lk-radius-lg); }
+.lk-rounded-xl { border-radius: var(--lk-radius-xl); }
+
+.lk-text-xs { font-size: var(--lk-font-size-xs); }
+.lk-text-sm { font-size: var(--lk-font-size-sm); }
+.lk-text-md { font-size: var(--lk-font-size-md); }
+.lk-text-lg { font-size: var(--lk-font-size-lg); }
+.lk-text-xl { font-size: var(--lk-font-size-xl); }
+
+.lk-font-normal { font-weight: 400; }
+.lk-font-medium { font-weight: 500; }
+.lk-font-semibold { font-weight: 600; }
+.lk-font-bold { font-weight: 700; }
+
+.lk-shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+.lk-shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+.lk-shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+.lk-shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }

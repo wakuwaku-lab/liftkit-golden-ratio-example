@@ -1,0 +1,175 @@
+<!DOCTYPE html><!--Tmq_lQR2kWmWl3WKcb_Qv-->
+<html lang="en">
+
+<head>
+    <meta charSet="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/liftkit-golden-ratio-example/app/s_next/static/css/8b76d4aff02eed9d.css"
+        data-precedence="next" />
+    <link rel="preload" as="script" fetchPriority="low"
+        href="/liftkit-golden-ratio-example/app/s_next/static/chunks/webpack-8774352ccb85bbb2.js" />
+    <script src="/liftkit-golden-ratio-example/app/s_next/static/chunks/4bd1b696-c023c6e3521b1417.js" async=""></script>
+    <script src="/liftkit-golden-ratio-example/app/s_next/static/chunks/255-5473071449cd23fb.js" async=""></script>
+    <script src="/liftkit-golden-ratio-example/app/s_next/static/chunks/main-app-15fe4fa8afa55bd8.js" async=""></script>
+    <script src="/liftkit-golden-ratio-example/app/s_next/static/chunks/app/page-9a87e0b3496d4ba3.js" async=""></script>
+    <title>LiftKit Golden Ratio Example</title>
+    <meta name="description" content="A Next.js UI framework based on the golden ratio (φ ≈ 1.618)" />
+    <script src="/liftkit-golden-ratio-example/app/s_next/static/chunks/polyfills-42372ed130431b0a.js"
+        noModule=""></script>
+</head>
+
+<body>
+    <div hidden=""><!--$--><!--/$--></div>
+    <div class="container">
+        <section class="hero-section">
+            <div class="lk-heading-1">黄金比でUIを自動生成</div>
+            <p class="lk-text" style="font-size:var(--font-size-lg);max-width:600px;margin:0 auto var(--spacing-lg)">
+                LiftKitは<span style="font-weight:700;color:var(--lk-color-primary)">黄金比（φ ≈
+                    <!-- -->1.618<!-- -->）</span>に基づいて すべての余白・フォントサイズ・ボーダー半径を自動計算します</p>
+            <div class="phi-display">φ = 1.6180339887...</div>
+            <div class="lk-flex" style="justify-content:center;margin-top:var(--spacing-lg)"><button
+                    class="lk-button">Default</button><button class="lk-button lk-button-secondary"
+                    style="margin-left:var(--spacing-md)">Get Started</button></div>
+        </section>
+        <section class="lk-section">
+            <h2 class="lk-heading-2">🎨 Dynamic Color（動的テーマ変更）</h2>
+            <p class="lk-text">LiftKitのDynamic Color機能を使えば、コンポーネントを追加するだけでリアルタイムにカラーテーマをプレビュー・変更できます。</p>
+            <div class="dynamic-color-panel">
+                <p style="margin-bottom:var(--spacing-md);font-weight:600">テーマを選択してください（Click to apply）:</p>
+                <div class="lk-flex" style="flex-wrap:wrap"><button
+                        style="padding:var(--spacing-sm) var(--spacing-md);margin:var(--spacing-xs);border:3px solid var(--lk-color-primary);border-radius:var(--border-radius-md);cursor:pointer;background:#ffffff;color:#111827;font-weight:600;text-transform:capitalize;transition:all 0.2s ease">default</button><button
+                        style="padding:var(--spacing-sm) var(--spacing-md);margin:var(--spacing-xs);border:1px solid #e5e7eb;border-radius:var(--border-radius-md);cursor:pointer;background:#f0fdfa;color:#164e63;font-weight:600;text-transform:capitalize;transition:all 0.2s ease">ocean</button><button
+                        style="padding:var(--spacing-sm) var(--spacing-md);margin:var(--spacing-xs);border:1px solid #e5e7eb;border-radius:var(--border-radius-md);cursor:pointer;background:#ecfdf5;color:#064e3b;font-weight:600;text-transform:capitalize;transition:all 0.2s ease">forest</button><button
+                        style="padding:var(--spacing-sm) var(--spacing-md);margin:var(--spacing-xs);border:1px solid #e5e7eb;border-radius:var(--border-radius-md);cursor:pointer;background:#fff7ed;color:#7c2d12;font-weight:600;text-transform:capitalize;transition:all 0.2s ease">sunset</button><button
+                        style="padding:var(--spacing-sm) var(--spacing-md);margin:var(--spacing-xs);border:1px solid #e5e7eb;border-radius:var(--border-radius-md);cursor:pointer;background:#f5f3ff;color:#4c1d95;font-weight:600;text-transform:capitalize;transition:all 0.2s ease">royal</button>
+                </div>
+                <div class="theme-preview">
+                    <div class="theme-preview-item" style="background:#ffffff;border:2px solid #4f46e5">
+                        <div
+                            style="width:100%;height:60px;background:linear-gradient(135deg, #4f46e5, #818cf8);border-radius:var(--border-radius-sm);margin-bottom:var(--spacing-xs)">
+                        </div><span style="color:#111827;font-weight:600;text-transform:capitalize">default</span>
+                    </div>
+                    <div class="theme-preview-item" style="background:#f0fdfa;border:2px solid #0891b2">
+                        <div
+                            style="width:100%;height:60px;background:linear-gradient(135deg, #0891b2, #22d3ee);border-radius:var(--border-radius-sm);margin-bottom:var(--spacing-xs)">
+                        </div><span style="color:#164e63;font-weight:600;text-transform:capitalize">ocean</span>
+                    </div>
+                    <div class="theme-preview-item" style="background:#ecfdf5;border:2px solid #059669">
+                        <div
+                            style="width:100%;height:60px;background:linear-gradient(135deg, #059669, #34d399);border-radius:var(--border-radius-sm);margin-bottom:var(--spacing-xs)">
+                        </div><span style="color:#064e3b;font-weight:600;text-transform:capitalize">forest</span>
+                    </div>
+                    <div class="theme-preview-item" style="background:#fff7ed;border:2px solid #ea580c">
+                        <div
+                            style="width:100%;height:60px;background:linear-gradient(135deg, #ea580c, #fb923c);border-radius:var(--border-radius-sm);margin-bottom:var(--spacing-xs)">
+                        </div><span style="color:#7c2d12;font-weight:600;text-transform:capitalize">sunset</span>
+                    </div>
+                    <div class="theme-preview-item" style="background:#f5f3ff;border:2px solid #7c3aed">
+                        <div
+                            style="width:100%;height:60px;background:linear-gradient(135deg, #7c3aed, #a78bfa);border-radius:var(--border-radius-sm);margin-bottom:var(--spacing-xs)">
+                        </div><span style="color:#4c1d95;font-weight:600;text-transform:capitalize">royal</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="lk-section">
+            <h2 class="lk-heading-2">📐 黄金比スペーシング</h2>
+            <p class="lk-text">LiftKitはすべてのサイズを黄金比に基づいて計算します。以下は黄金比で導出されたスペーシングの例です。</p>
+            <div class="lk-grid">
+                <div class="lk-card">
+                    <h3 style="margin-bottom:var(--spacing-sm);font-size:var(--font-size-lg)">XS: 6px</h3>
+                    <p class="lk-text" style="font-size:var(--font-size-sm)">φ⁻³ = 16 / 1.618³</p>
+                    <div class="golden-bar bar-xs"></div>
+                </div>
+                <div class="lk-card">
+                    <h3 style="margin-bottom:var(--spacing-sm);font-size:var(--font-size-lg)">SM: 10px</h3>
+                    <p class="lk-text" style="font-size:var(--font-size-sm)">φ⁻² = 16 / 1.618²</p>
+                    <div class="golden-bar bar-sm"></div>
+                </div>
+                <div class="lk-card">
+                    <h3 style="margin-bottom:var(--spacing-sm);font-size:var(--font-size-lg)">MD: 16px</h3>
+                    <p class="lk-text" style="font-size:var(--font-size-sm)">φ⁻¹ = 16 / 1.618</p>
+                    <div class="golden-bar bar-md"></div>
+                </div>
+                <div class="lk-card">
+                    <h3 style="margin-bottom:var(--spacing-sm);font-size:var(--font-size-lg)">LG: 26px</h3>
+                    <p class="lk-text" style="font-size:var(--font-size-sm)">φ⁰ = 16 × 1.618⁰</p>
+                    <div class="golden-bar bar-lg" style="max-width:100%"></div>
+                </div>
+            </div>
+        </section>
+        <section class="lk-section">
+            <h2 class="lk-heading-2">🧩 UIコンポーネント</h2>
+            <p class="lk-text">LiftKitには豊富な組み込みコンポーネントが含まれています。以下は代表的なコンポーネントの例です。</p>
+            <div class="lk-grid">
+                <div class="lk-card"><span class="lk-badge" style="margin-bottom:var(--spacing-sm)">Badge</span>
+                    <h3 style="margin-bottom:var(--spacing-sm)">Card Component</h3>
+                    <p class="lk-text">黄金比に基づいて автоматически 計算された余白とボーダー半径を持つカードコンポーネント。</p><button class="lk-button"
+                        style="margin-top:var(--spacing-sm)">詳細を見る</button>
+                </div>
+                <div class="lk-card">
+                    <h3 style="margin-bottom:var(--spacing-sm)">Button Variants</h3>
+                    <div class="lk-flex" style="flex-direction:column;gap:var(--spacing-sm)"><button
+                            class="lk-button">Primary</button><button
+                            class="lk-button lk-button-secondary">Secondary</button></div>
+                </div>
+                <div class="lk-card">
+                    <h3 style="margin-bottom:var(--spacing-sm)">Form Input</h3><input type="text" class="lk-input"
+                        placeholder="黄金比で配置された入力フィールド..." />
+                    <p class="lk-text" style="margin-top:var(--spacing-sm);font-size:var(--font-size-xs)">
+                        ボーダー半径も黄金比で計算されています</p>
+                </div>
+            </div>
+        </section>
+        <section class="lk-section">
+            <h2 class="lk-heading-2">📏 タイポグラフィスケール</h2>
+            <p class="lk-text">フォントサイズも黄金比に基づいて自動的にスケーリングされます。</p>
+            <div class="lk-card">
+                <div style="margin-bottom:var(--spacing-md)"><span
+                        style="font-size:var(--font-size-xs);color:var(--lk-color-secondary);font-weight:600">XS:
+                        6px</span>
+                    <p style="font-size:var(--font-size-xs)">小さな説明文やキャプション</p>
+                </div>
+                <div style="margin-bottom:var(--spacing-md)"><span
+                        style="font-size:var(--font-size-sm);color:var(--lk-color-secondary);font-weight:600">SM:
+                        10px</span>
+                    <p style="font-size:var(--font-size-sm)">補助的なテキスト</p>
+                </div>
+                <div style="margin-bottom:var(--spacing-md)"><span
+                        style="font-size:var(--font-size-md);color:var(--lk-color-secondary);font-weight:600">MD:
+                        16px</span>
+                    <p style="font-size:var(--font-size-md)">本文テキスト</p>
+                </div>
+                <div style="margin-bottom:var(--spacing-md)"><span
+                        style="font-size:var(--font-size-lg);color:var(--lk-color-secondary);font-weight:600">LG:
+                        26px</span>
+                    <p style="font-size:var(--font-size-lg)">サブタイトル</p>
+                </div>
+                <div><span style="font-size:var(--font-size-xl);color:var(--lk-color-secondary);font-weight:600">XL:
+                        42px</span>
+                    <p style="font-size:var(--font-size-xl)">見出し</p>
+                </div>
+            </div>
+        </section>
+        <section class="lk-section" style="border-bottom:none">
+            <div class="lk-card" style="text-align:center;background:linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%)">
+                <h2 class="lk-heading-2" style="margin-bottom:var(--spacing-md)">LiftKitを使ってみましょう</h2>
+                <p class="lk-text" style="margin-bottom:var(--spacing-lg)">黄金比ベースのUIで、「なぜか心地よい」インターフェースを作成しましょう</p>
+                <div class="lk-flex" style="justify-content:center"><button class="lk-button">インストール方法</button><button
+                        class="lk-button lk-button-secondary" style="margin-left:var(--spacing-md)">ドキュメント</button>
+                </div>
+            </div>
+        </section>
+    </div><!--$--><!--/$-->
+    <script src="/liftkit-golden-ratio-example/app/s_next/static/chunks/webpack-8774352ccb85bbb2.js" id="_R_"
+        async=""></script>
+    <script>(self.__next_f = self.__next_f || []).push([0])</script>
+    <script>self.__next_f.push([1, "1:\"$Sreact.fragment\"\n2:I[9766,[],\"\"]\n3:I[8924,[],\"\"]\n4:I[1959,[],\"ClientPageRoot\"]\n5:I[9547,[\"974\",\"static/chunks/app/page-9a87e0b3496d4ba3.js\"],\"default\"]\n8:I[4431,[],\"OutletBoundary\"]\na:I[5278,[],\"AsyncMetadataOutlet\"]\nc:I[4431,[],\"ViewportBoundary\"]\ne:I[4431,[],\"MetadataBoundary\"]\nf:\"$Sreact.suspense\"\n11:I[7150,[],\"\"]\n:HL[\"/liftkit-golden-ratio-example/app/s_next/static/css/8b76d4aff02eed9d.css\",\"style\"]\n"])</script>
+    <script>self.__next_f.push([1, "0:{\"P\":null,\"b\":\"Tmq-lQR2kWmWl3WKcb-Qv\",\"p\":\"/liftkit-golden-ratio-example/app\",\"c\":[\"\",\"\"],\"i\":false,\"f\":[[[\"\",{\"children\":[\"__PAGE__\",{}]},\"$undefined\",\"$undefined\",true],[\"\",[\"$\",\"$1\",\"c\",{\"children\":[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/liftkit-golden-ratio-example/app/s_next/static/css/8b76d4aff02eed9d.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"en\",\"children\":[\"$\",\"body\",null,{\"children\":[\"$\",\"$L2\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L3\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"}],[\"$\",\"div\",null,{\"style\":{\"fontFamily\":\"system-ui,\\\"Segoe UI\\\",Roboto,Helvetica,Arial,sans-serif,\\\"Apple Color Emoji\\\",\\\"Segoe UI Emoji\\\"\",\"height\":\"100vh\",\"textAlign\":\"center\",\"display\":\"flex\",\"flexDirection\":\"column\",\"alignItems\":\"center\",\"justifyContent\":\"center\"},\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":{\"display\":\"inline-block\",\"margin\":\"0 20px 0 0\",\"padding\":\"0 23px 0 0\",\"fontSize\":24,\"fontWeight\":500,\"verticalAlign\":\"top\",\"lineHeight\":\"49px\"},\"children\":404}],[\"$\",\"div\",null,{\"style\":{\"display\":\"inline-block\"},\"children\":[\"$\",\"h2\",null,{\"style\":{\"fontSize\":14,\"fontWeight\":400,\"lineHeight\":\"49px\",\"margin\":0},\"children\":\"This page could not be found.\"}]}]]}]}]],[]],\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]}]}]]}],{\"children\":[\"__PAGE__\",[\"$\",\"$1\",\"c\",{\"children\":[[\"$\",\"$L4\",null,{\"Component\":\"$5\",\"searchParams\":{},\"params\":{},\"promises\":[\"$@6\",\"$@7\"]}],null,[\"$\",\"$L8\",null,{\"children\":[\"$L9\",[\"$\",\"$La\",null,{\"promise\":\"$@b\"}]]}]]}],{},null,false]},null,false],[\"$\",\"$1\",\"h\",{\"children\":[null,[[\"$\",\"$Lc\",null,{\"children\":\"$Ld\"}],null],[\"$\",\"$Le\",null,{\"children\":[\"$\",\"div\",null,{\"hidden\":true,\"children\":[\"$\",\"$f\",null,{\"fallback\":null,\"children\":\"$L10\"}]}]}]]}],false]],\"m\":\"$undefined\",\"G\":[\"$11\",[]],\"s\":false,\"S\":true}\n"])</script>
+    <script>self.__next_f.push([1, "6:{}\n7:\"$0:f:0:1:2:children:1:props:children:0:props:params\"\n"])</script>
+    <script>self.__next_f.push([1, "d:[[\"$\",\"meta\",\"0\",{\"charSet\":\"utf-8\"}],[\"$\",\"meta\",\"1\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}]]\n9:null\n"])</script>
+    <script>self.__next_f.push([1, "b:{\"metadata\":[[\"$\",\"title\",\"0\",{\"children\":\"LiftKit Golden Ratio Example\"}],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"A Next.js UI framework based on the golden ratio (φ ≈ 1.618)\"}]],\"error\":null,\"digest\":\"$undefined\"}\n"])</script>
+    <script>self.__next_f.push([1, "10:\"$b:metadata\"\n"])</script>
+</body>
+
+</html>

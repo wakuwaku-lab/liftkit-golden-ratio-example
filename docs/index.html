@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiftKit - 黄金比でUIを自動生成</title>
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@400,500,700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0f1c;
+            --bg-secondary: #111827;
+            --text-primary: #ffffff;
+            --text-secondary: #9ca3af;
+            --accent: #818cf8;
+            --accent-glow: rgba(129, 140, 248, 0.4);
+            --accent-secondary: #4f46e5;
+            --title-size: clamp(1.75rem, 5vw, 3.5rem);
+            --subtitle-size: clamp(0.875rem, 2vw, 1.25rem);
+            --body-size: clamp(0.75rem, 1.2vw, 1rem);
+            --slide-padding: clamp(1.5rem, 4vw, 3rem);
+            --content-gap: clamp(1rem, 2vw, 2rem);
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --duration-normal: 0.7s;
+            --phi: 1.618;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Satoshi', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            height: 100%;
+        }
+
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            padding: var(--slide-padding);
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-height: 100%;
+            overflow: hidden;
+        }
+
+        .gradient-bg {
+            background:
+                radial-gradient(ellipse at 20% 80%, rgba(79, 70, 229, 0.25) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(129, 140, 248, 0.2) 0%, transparent 50%),
+                var(--bg-primary);
+        }
+
+        .grid-bg {
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        h1 {
+            font-family: 'Clash Display', sans-serif;
+            font-size: var(--title-size);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: var(--content-gap);
+        }
+
+        h2 {
+            font-family: 'Clash Display', sans-serif;
+            font-size: clamp(1.25rem, 3vw, 2rem);
+            font-weight: 600;
+            margin-bottom: var(--content-gap);
+        }
+
+        p {
+            font-size: var(--body-size);
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .accent {
+            color: var(--accent);
+        }
+
+        .phi-symbol {
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            font-weight: 400;
+            color: var(--accent);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity var(--duration-normal) var(--ease-out-expo),
+                transform var(--duration-normal) var(--ease-out-expo);
+        }
+
+        .slide.visible .reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+
+        .reveal:nth-child(2) {
+            transition-delay: 0.2s;
+        }
+
+        .reveal:nth-child(3) {
+            transition-delay: 0.3s;
+        }
+
+        .reveal:nth-child(4) {
+            transition-delay: 0.4s;
+        }
+
+        .reveal:nth-child(5) {
+            transition-delay: 0.5s;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 6vw, 4.5rem);
+            background: linear-gradient(135deg, #ffffff 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: var(--subtitle-size);
+            color: var(--text-secondary);
+            max-width: 600px;
+        }
+
+        .phi-display {
+            font-family: 'Clash Display', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: 700;
+            color: var(--accent);
+            text-shadow: 0 0 60px var(--accent-glow);
+            margin: var(--content-gap) 0;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: clamp(1rem, 2vw, 1.5rem);
+            margin-top: var(--content-gap);
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: clamp(1rem, 2vw, 1.5rem);
+            transition: all 0.3s var(--ease-out-expo);
+        }
+
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--accent-glow);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-title {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-desc {
+            font-size: var(--body-size);
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .spacing-demo {
+            display: flex;
+            align-items: center;
+            gap: var(--content-gap);
+            margin: var(--content-gap) 0;
+        }
+
+        .spacing-bar {
+            height: 8px;
+            background: linear-gradient(90deg, var(--accent-secondary), var(--accent));
+            border-radius: 4px;
+            transition: width 0.5s var(--ease-out-expo);
+        }
+
+        .spacing-label {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 500;
+            min-width: 60px;
+            color: var(--text-secondary);
+        }
+
+        .color-swatches {
+            display: flex;
+            gap: clamp(0.75rem, 1.5vw, 1rem);
+            margin-top: var(--content-gap);
+            flex-wrap: wrap;
+        }
+
+        .swatch {
+            width: clamp(50px, 10vw, 80px);
+            height: clamp(50px, 10vw, 80px);
+            border-radius: 12px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 0.5rem;
+            font-size: 0.625rem;
+            font-weight: 600;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: transform 0.3s var(--ease-out-expo);
+            cursor: pointer;
+        }
+
+        .swatch:hover {
+            transform: scale(1.1);
+        }
+
+        .swatch-default {
+            background: linear-gradient(135deg, #4f46e5, #818cf8);
+        }
+
+        .swatch-ocean {
+            background: linear-gradient(135deg, #0891b2, #22d3ee);
+        }
+
+        .swatch-forest {
+            background: linear-gradient(135deg, #059669, #34d399);
+        }
+
+        .swatch-sunset {
+            background: linear-gradient(135deg, #ea580c, #fb923c);
+        }
+
+        .swatch-royal {
+            background: linear-gradient(135deg, #7c3aed, #a78bfa);
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--content-gap);
+            margin-top: var(--content-gap);
+        }
+
+        .comparison-item {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            padding: 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .comparison-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .comparison-content {
+            font-size: var(--body-size);
+            line-height: 1.6;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(129, 140, 248, 0.15);
+            color: var(--accent);
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-family: 'Satoshi', sans-serif;
+            font-size: var(--body-size);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s var(--ease-out-expo);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-outline:hover {
+            background: rgba(129, 140, 248, 0.1);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: var(--content-gap);
+            flex-wrap: wrap;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-secondary), var(--accent));
+            width: 0%;
+            transition: width 0.3s ease;
+            z-index: 1000;
+        }
+
+        .nav-dots {
+            position: fixed;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            z-index: 100;
+        }
+
+        .nav-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-dot:hover,
+        .nav-dot.active {
+            background: var(--accent);
+            transform: scale(1.3);
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: var(--slide-padding);
+            left: var(--slide-padding);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-dots {
+                right: 0.75rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                transition: opacity 0.3s ease;
+                transform: none;
+            }
+
+            .slide.visible .reveal {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <nav class="nav-dots" id="navDots"></nav>
+
+    <!-- Slide 1: Title -->
+    <section class="slide gradient-bg grid-bg">
+        <div class="slide-content">
+            <span class="badge reveal">Next.js UI Framework</span>
+            <h1 class="hero-title reveal">黄金比でUIを<br>自動生成</h1>
+            <p class="hero-subtitle reveal">LiftKitは<span class="phi-symbol">φ</span> ≈
+                1.618に基づいて、すべての余白・フォントサイズ・ボーダー半径を自動計算するフレームワーク</p>
+            <div class="buttons reveal">
+                <button class="btn btn-primary">始めましょう</button>
+                <button class="btn btn-outline">ドキュメント</button>
+            </div>
+        </div>
+        <div class="slide-number">01</div>
+    </section>
+
+    <!-- Slide 2: What is Golden Ratio -->
+    <section class="slide gradient-bg grid-bg">
+        <div class="slide-content">
+            <h2 class="reveal">黄金比<span class="phi-symbol">φ</span>とは？</h2>
+            <p class="reveal">古代ギリシャから「最も美しい比率」として知られる数学定数</p>
+
+            <div class="phi-display reveal">
+                <span class="phi-symbol">φ</span> = 1.6180339887...
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🌻</div>
+                    <div class="feature-title">自然界</div>
+                    <div class="feature-desc">ひまわり種の配列、貝殻のらせん</div>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🏛️</div>
+                    <div class="feature-title">建築</div>
+                    <div class="feature-desc">パルテノン神殿、ピラミッド</div>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🎨</div>
+                    <div class="feature-title">芸術</div>
+                    <div class="feature-desc">ダ・ヴィンチの絵画、数多くの名作</div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number">02</div>
+    </section>
+
+    <!-- Slide 3: Features -->
+    <section class="slide gradient-bg grid-bg">
+        <div class="slide-content">
+            <h2 class="reveal">LiftKitの特徴</h2>
+
+            <div class="feature-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon">📐</div>
+                    <div class="feature-title">黄金比スペーシング</div>
+                    <div class="feature-desc">すべての余白とフォントサイズが黄金比から自動計算</div>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🎨</div>
+                    <div class="feature-title">Dynamic Color</div>
+                    <div class="feature-desc">リアルタイムにカラーテーマをプレビュー・変更</div>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🧩</div>
+                    <div class="feature-title">豊富なコンポーネント</div>
+                    <div class="feature-desc">Badge、Button、Card、Inputなど23種以上</div>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">📦</div>
+                    <div class="feature-title">商用可能</div>
+                    <div class="feature-desc">Apache-2.0ライセンスで無料・商用利用OK</div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number">03</div>
+    </section>
+
+    <!-- Slide 4: Dynamic Color -->
+    <section class="slide gradient-bg grid-bg">
+        <div class="slide-content">
+            <h2 class="reveal">Dynamic Color</h2>
+            <p class="reveal">コンポーネントを追加するだけブラウザ上でリアルタイムにカラーテーマを変更</p>
+
+            <div class="color-swatches reveal">
+                <div class="swatch swatch-default">Default</div>
+                <div class="swatch swatch-ocean">Ocean</div>
+                <div class="swatch swatch-forest">Forest</div>
+                <div class="swatch swatch-sunset">Sunset</div>
+                <div class="swatch swatch-royal">Royal</div>
+            </div>
+
+            <div class="comparison reveal">
+                <div class="comparison-item">
+                    <div class="comparison-label">Traditional</div>
+                    <div class="comparison-content">設定ファイルを編集<br>→ 保存<br>→ ブラウザで確認<br>→ 修正があれば繰り返し</div>
+                </div>
+                <div class="comparison-item"
+                    style="border-color: var(--accent-glow); background: rgba(129, 140, 248, 0.05);">
+                    <div class="comparison-label" style="color: var(--accent);">LiftKit</div>
+                    <div class="comparison-content">ThemeControllerを追加<br>→ ブラウザ上でクリック<br>→ リアルタイムプレビュー<br>→ その場で決定
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number">04</div>
+    </section>
+
+    <!-- Slide 5: Spacing Demo -->
+    <section class="slide gradient-bg grid-bg">
+        <div class="slide-content">
+            <h2 class="reveal">黄金比スペーシング</h2>
+            <p class="reveal">ベースサイズ16pxから黄金比で導出されるサイズ</p>
+
+            <div class="spacing-demo reveal">
+                <span class="spacing-label">φ⁻²</span>
+                <div class="spacing-bar" style="width: 6%;"></div>
+                <span style="font-size: 0.875rem;">6px</span>
+            </div>
+            <div class="spacing-demo reveal">
+                <span class="spacing-label">φ⁻¹</span>
+                <div class="spacing-bar" style="width: 10%;"></div>
+                <span style="font-size: 0.875rem;">10px</span>
+            </div>
+            <div class="spacing-demo reveal">
+                <span class="spacing-label">φ⁰</span>
+                <div class="spacing-bar" style="width: 16%;"></div>
+                <span style="font-size: 0.875rem;">16px</span>
+            </div>
+            <div class="spacing-demo reveal">
+                <span class="spacing-label">φ¹</span>
+                <div class="spacing-bar" style="width: 26%;"></div>
+                <span style="font-size: 0.875rem;">26px</span>
+            </div>
+            <div class="spacing-demo reveal">
+                <span class="spacing-label">φ²</span>
+                <div class="spacing-bar" style="width: 42%;"></div>
+                <span style="font-size: 0.875rem;">42px</span>
+            </div>
+            <div class="spacing-demo reveal">
+                <span class="spacing-label">φ³</span>
+                <div class="spacing-bar" style="width: 68%;"></div>
+                <span style="font-size: 0.875rem;">68px</span>
+            </div>
+        </div>
+        <div class="slide-number">05</div>
+    </section>
+
+    <!-- Slide 6: Comparison -->
+    <section class="slide gradient-bg grid-bg">
+        <div class="slide-content">
+            <h2 class="reveal">他のフレームワークとの比較</h2>
+
+            <div class="comparison">
+                <div class="comparison-item reveal">
+                    <div class="comparison-label">Tailwind CSS</div>
+                    <div class="comparison-content">
+                        <strong>固定スケール</strong><br>
+                        4px刻み、8px刻みなどの<br>
+                        固定値を組み合わせる
+                    </div>
+                </div>
+                <div class="comparison-item reveal">
+                    <div class="comparison-label">Material UI</div>
+                    <div class="comparison-content">
+                        <strong>8pxグリッド</strong><br>
+                        8pxを基本単位とした<br>
+                        グリッドシステム
+                    </div>
+                </div>
+                <div class="comparison-item reveal"
+                    style="border-color: var(--accent-glow); background: rgba(129, 140, 248, 0.08);">
+                    <div class="comparison-label" style="color: var(--accent);">LiftKit</div>
+                    <div class="comparison-content">
+                        <strong>黄金比ベース</strong><br>
+                        相対的な計算で<br>
+                        自然に美しい比率を生成
+                    </div>
+                </div>
+                <div class="comparison-item reveal">
+                    <div class="comparison-label">shadcn/ui</div>
+                    <div class="comparison-content">
+                        <strong>絶対値ベース</strong><br>
+                        ピクセル単位で<br>
+                        具体的な値を指定
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number">06</div>
+    </section>
+
+    <!-- Slide 7: CTA -->
+    <section class="slide gradient-bg grid-bg">
+        <div class="slide-content" style="text-align: center;">
+            <h2 class="reveal">「なぜか心地よい」UIを<br>作ってみましょう</h2>
+            <p class="reveal" style="max-width: 500px; margin: 0 auto;">黄金比ベースのUIで、细微なピクセル調整なしで<br>視覚的に洗練されたインターフェースを作成
+            </p>
+
+            <div class="buttons reveal" style="justify-content: center;">
+                <a href="https://github.com/exiahuang" class="btn btn-primary">
+                    Author: Exia.huang
+                </a>
+
+                <a href="https://github.com/wakuwaku-lab/" class="btn btn-outline">
+                    GitHub
+                </a>
+            </div>
+
+            <div class="phi-display reveal"
+                style="font-size: clamp(1.5rem, 4vw, 3rem); margin-top: var(--content-gap);">
+                <span class="phi-symbol">φ</span> = 1.618...
+            </div>
+        </div>
+        <div class="slide-number">07</div>
+    </section>
+
+    <script>
+        class SlidePresentation {
+            constructor() {
+                this.slides = document.querySelectorAll('.slide');
+                this.progressBar = document.getElementById('progressBar');
+                this.navDots = document.getElementById('navDots');
+                this.currentSlide = 0;
+                this.touchStartY = 0;
+
+                this.init();
+            }
+
+            init() {
+                this.createNavDots();
+                this.setupIntersectionObserver();
+                this.setupKeyboardNav();
+                this.setupTouchNav();
+                this.updateSlide(0);
+            }
+
+            createNavDots() {
+                this.slides.forEach((_, index) => {
+                    const dot = document.createElement('div');
+                    dot.className = 'nav-dot';
+                    dot.addEventListener('click', () => this.goToSlide(index));
+                    this.navDots.appendChild(dot);
+                });
+            }
+
+            setupIntersectionObserver() {
+                const observer = new IntersectionObserver(
+                    (entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                const index = Array.from(this.slides).indexOf(entry.target);
+                                this.updateSlide(index);
+                                entry.target.classList.add('visible');
+                            }
+                        });
+                    },
+                    { threshold: 0.5 }
+                );
+
+                this.slides.forEach(slide => observer.observe(slide));
+            }
+
+            setupKeyboardNav() {
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
+                        e.preventDefault();
+                        this.nextSlide();
+                    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        this.prevSlide();
+                    }
+                });
+            }
+
+            setupTouchNav() {
+                document.addEventListener('touchstart', (e) => {
+                    this.touchStartY = e.touches[0].clientY;
+                });
+
+                document.addEventListener('touchend', (e) => {
+                    const touchEndY = e.changedTouches[0].clientY;
+                    const diff = this.touchStartY - touchEndY;
+
+                    if (Math.abs(diff) > 50) {
+                        if (diff > 0) {
+                            this.nextSlide();
+                        } else {
+                            this.prevSlide();
+                        }
+                    }
+                });
+            }
+
+            nextSlide() {
+                if (this.currentSlide < this.slides.length - 1) {
+                    this.goToSlide(this.currentSlide + 1);
+                }
+            }
+
+            prevSlide() {
+                if (this.currentSlide > 0) {
+                    this.goToSlide(this.currentSlide - 1);
+                }
+            }
+
+            goToSlide(index) {
+                this.slides[index].scrollIntoView({ behavior: 'smooth' });
+            }
+
+            updateSlide(index) {
+                this.currentSlide = index;
+
+                // Update progress bar
+                const progress = ((index + 1) / this.slides.length) * 100;
+                this.progressBar.style.width = `${progress}%`;
+
+                // Update nav dots
+                const dots = this.navDots.querySelectorAll('.nav-dot');
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === index);
+                });
+
+                // Trigger animations
+                this.slides[index].classList.add('visible');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            new SlidePresentation();
+        });
+    </script>
+</body>
+
+</html>
